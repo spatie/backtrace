@@ -38,7 +38,7 @@ class CodeSnippet
             $currentLineNumber = $startLineNumber;
 
             while ($currentLineNumber <= $endLineNumber) {
-                $code[$currentLineNumber] = rtrim(substr($line, 0, 250));
+                $code[$currentLineNumber] = rtrim($this->truncateLine($line, 250));
 
                 $line = $provider->getNextLine();
                 $currentLineNumber++;
@@ -59,6 +59,19 @@ class CodeSnippet
         }, $snippet, array_keys($snippet));
 
         return implode(PHP_EOL, $snippetStrings);
+    }
+
+    protected function truncateLine(string $line, int $length): string
+    {
+        // Cut before a UTF-8 character that does not fit, instead of through it:
+        // half a character makes the snippet invalid UTF-8, which json_encode() rejects.
+        $stopAt = max($length - 3, 0);
+
+        while ($length > $stopAt && isset($line[$length]) && (ord($line[$length]) & 0xC0) === 0x80) {
+            $length--;
+        }
+
+        return substr($line, 0, $length);
     }
 
     protected function getBounds(int $totalNumberOfLineInFile): array
