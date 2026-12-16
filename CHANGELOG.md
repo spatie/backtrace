@@ -2,6 +2,14 @@
 
 All notable changes to `backtrace` will be documented in this file
 
+## 1.8.3 - 2026-12-16
+
+### What's Changed
+
+* Keep UTF-8 characters whole when shortening code snippet lines by @codemaster844 in https://github.com/spatie/backtrace/pull/46. No additional PHP extensions are required.
+
+**Full Changelog**: https://github.com/spatie/backtrace/compare/1.8.2...1.8.3
+
 ## 1.8.2 - 2026-03-11
 
 - Fix an issue where the file path of a frame could be a directory, crashing the package
