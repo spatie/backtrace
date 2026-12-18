@@ -33,6 +33,12 @@ class ArrayArgumentReducer implements ReducedArgumentContract
 
     protected function reduceArgument(array $argument, string $originalType): ReducedArgumentContract
     {
+        $truncated = count($argument) > $this->maxArraySize;
+
+        if ($truncated) {
+            $argument = array_slice($argument, 0, $this->maxArraySize, true);
+        }
+
         foreach ($argument as $key => $value) {
             $argument[$key] = $this->reduceArgumentPayloadAction->reduce(
                 $value,
@@ -40,11 +46,8 @@ class ArrayArgumentReducer implements ReducedArgumentContract
             )->value;
         }
 
-        if (count($argument) > $this->maxArraySize) {
-            return new TruncatedReducedArgument(
-                array_slice($argument, 0, $this->maxArraySize),
-                'array'
-            );
+        if ($truncated) {
+            return new TruncatedReducedArgument($argument, 'array');
         }
 
         return new ReducedArgument($argument, $originalType);

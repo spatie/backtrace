@@ -128,6 +128,18 @@ class ReduceArgumentsTest extends TestCase
             ],
         ];
 
+        yield 'with array with integer keys which gets truncated' => [
+            TraceArguments::create()->withArray(
+                array_fill(1001, 30, 'a')
+            ), [
+                ProvidedArgumentFactory::create('array')
+                    ->truncated()
+                    ->reducedValue(array_fill(1001, 25, 'a'))
+                    ->originalType('array')
+                    ->get(),
+            ],
+        ];
+
         yield 'with array of sub arrays which get reduced simply' => [
             TraceArguments::create()->withArray(
                 [
