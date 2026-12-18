@@ -2,6 +2,14 @@
 
 All notable changes to `backtrace` will be documented in this file
 
+## 1.8.4 - 2026-12-18
+
+### What’s Changed
+
+* Preserve integer keys when truncating array arguments and reduce only the retained items by @codemaster844 in https://github.com/spatie/backtrace/pull/47. Retained values and truncation metadata are unchanged.
+
+**Full Changelog**: https://github.com/spatie/backtrace/compare/1.8.3...1.8.4
+
 ## 1.8.3 - 2026-12-16
 
 ### What's Changed
