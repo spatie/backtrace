@@ -58,6 +58,7 @@ $frames = $backtrace->frames(); // contains an array with `Spatie\Backtrace\Fram
 A `Spatie\Backtrace\Frame` has these properties:
 
 - `file`: the name of the file
+- `trimmedFilePath`: the name of the file without the application path. Will be `null` if `trimFilePaths` was not used.
 - `lineNumber`: the line number
 - `arguments`: the arguments used for this frame. Will be `null` if `withArguments` was not used.
 - `class`: the class name for this frame. Will be `null` if the frame concerns a function.
@@ -126,10 +127,10 @@ $backtrace = Spatie\Backtrace\Backtrace::create()->applicationPath(base_path());
 ```
 ### Removing the application path from the file name
 
-You can use `trimFilePaths` to remove the base path of your app from the file. This will only work if you use it in conjunction with the `applicationPath` method re above. Here's an example using a Laravel specific function. This will ensure the Frame has the trimmedFilePath property set.
+You can use `trimFilePaths` to remove the base path of your app from the file. This will only work if you use it in conjunction with the `applicationPath` method above. Here's an example using a Laravel specific function. This will ensure the Frame has the trimmedFilePath property set.
 
 ```php
-$backtrace = Backtrace::create()->applicationPath(base_path())->trimFilePaths());
+$backtrace = Spatie\Backtrace\Backtrace::create()->applicationPath(base_path())->trimFilePaths();
 ```
 
 ### Application frames
